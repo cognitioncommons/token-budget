@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "token-budget"
+version = "0.1.0"
+description = "Calculate and compare token costs across LLM providers"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "Cognition Commons", email = "tools@cognitioncommons.org" }
+]
+keywords = ["llm", "tokens", "pricing", "openai", "anthropic", "cost"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "tiktoken>=0.5.0",
+    "rich>=13.0.0",
+    "click>=8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[project.scripts]
+token-budget = "token_budget.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cognitioncommons/token-budget"
+Documentation = "https://github.com/cognitioncommons/token-budget#readme"
+Repository = "https://github.com/cognitioncommons/token-budget"
+Issues = "https://github.com/cognitioncommons/token-budget/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/token_budget"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/examples",
+]
